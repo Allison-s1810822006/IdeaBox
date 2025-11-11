@@ -10,8 +10,9 @@ import SwiftData
 
 struct AddIdeaSheet: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext)private var modelContext
     @State private var title = ""
-    @State private var description = ""
+    @State private var detail = ""
 //    let onSave: ((Idea) -> Void)
 
     var body: some View {
@@ -21,7 +22,7 @@ struct AddIdeaSheet: View {
                     TextField("Title", text: $title)
                         .font(.headline)
 
-                    TextField("detail", text: $description, axis: .vertical)
+                    TextField("Detail", text: $detail, axis: .vertical)
                         .lineLimit(3...6)
                         .font(.body)
                 }
@@ -37,9 +38,9 @@ struct AddIdeaSheet: View {
 
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
-////                        let newIdea = Idea(title: title, description: description)
-////                        onSave(newIdea)
-//                        dismiss()
+                        let newIdea = Idea(title: title)
+                        modelContext.insert(newIdea)
+                        dismiss()
                     }
                     .disabled(title.isEmpty)
                 }
