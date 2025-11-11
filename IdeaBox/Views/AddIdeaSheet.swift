@@ -6,12 +6,13 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct AddIdeaSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var title = ""
     @State private var description = ""
-    let onSave: (Idea) -> Void
+//    let onSave: ((Idea) -> Void)
 
     var body: some View {
         NavigationStack {
@@ -20,7 +21,7 @@ struct AddIdeaSheet: View {
                     TextField("Title", text: $title)
                         .font(.headline)
 
-                    TextField("Description", text: $description, axis: .vertical)
+                    TextField("detail", text: $description, axis: .vertical)
                         .lineLimit(3...6)
                         .font(.body)
                 }
@@ -36,9 +37,9 @@ struct AddIdeaSheet: View {
 
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
-                        let newIdea = Idea(title: title, description: description)
-                        onSave(newIdea)
-                        dismiss()
+////                        let newIdea = Idea(title: title, description: description)
+////                        onSave(newIdea)
+//                        dismiss()
                     }
                     .disabled(title.isEmpty)
                 }
@@ -48,5 +49,5 @@ struct AddIdeaSheet: View {
 }
 
 #Preview {
-    AddIdeaSheet { _ in }
+    AddIdeaSheet ()
 }
