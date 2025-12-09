@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct ContentView: View {
+    @Environment(\.scenePhase) private var ScenePhase
     @State private var model = IdeaModel()
     @State private var showingAddIdea = false
 
@@ -16,11 +17,16 @@ struct ContentView: View {
             Tab("All", systemImage: "list.bullet") {
                 AllIdeasView(model: model, showingAddIdea: $showingAddIdea)
             }
-
+            
             Tab("Completed", systemImage: "checkmark.circle.fill") {
                 CompletedIdeasView(model: model)
             }
-
+            
+            
+            Tab ("Notifications",systemImage: "bell"){
+                NotificationDemoView()
+            }
+            
             Tab("Search", systemImage: "magnifyingglass", role: .search) {
                 SearchView(model: model)
             }
@@ -28,6 +34,11 @@ struct ContentView: View {
         .sheet(isPresented: $showingAddIdea) {
             AddIdeaSheet { newIdea in
                 model.addIdea(title: newIdea.title, description: newIdea.description)
+            }
+        }
+        .onChange(of:ScenePhase){ _,phase in
+            if phase == .active {
+                UNUserNotificationCenter.current().setBadgeCount(0)
             }
         }
     }
